@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Tiedonhaku Googlella — Oppimateriaali TUVA-opiskelijoille</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-positive-rule: 5px solid var(--positive);
+      --inset-error-rule: 5px solid var(--error);
+      --button-ground-color: #091526;
+      --button-ground-secondary-color: #858686;
+      --button-ground: 0 2px 0 var(--button-ground-color);
+      --button-ground-secondary: 0 2px 0 var(--button-ground-secondary-color);
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Shared semantic tokens */
+      --positive: #00703c;
+      --positive-container: #e3f2eb;
+      --on-positive-container: #004223;
+      --warning: #92400e;
+      --warning-container: #fef3c7;
+      --on-warning-container: #5c2807;
+      --focus: var(--focus-yellow);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.1875rem, 1.08rem + 0.4vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    .main-col {
+      max-width: 68ch;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    /* Top index header */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      text-align: left;
+    }
+
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin-top: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      text-align: left;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .lede {
+      font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.375rem);
+      line-height: 1.48;
+      color: var(--on-surface);
+      margin-bottom: var(--space-lg);
+    }
+
+    .muted-hint {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .section-heading-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 1rem;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Inset callouts */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .inset--positive {
+      border-left: var(--inset-positive-rule);
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .inset--white {
+      border-left: var(--inset-rule);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .inset--error {
+      border-left: var(--inset-error-rule);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    /* Status tag */
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      align-self: flex-start;
+    }
+
+    .status-tag--done {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .status-tag--warn {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    /* Plain lists */
+    .plain-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Interactive boxes (no shadows, crisp rules) */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border-top: 2px solid var(--on-surface);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons (Handbook grounded buttons) */
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+
+    .button {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.25;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: 0.75rem var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      box-shadow: var(--button-ground);
+      text-align: left;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-in-out), transform var(--dur-micro) var(--ease-in-out);
+    }
+
+    .button:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      box-shadow: var(--button-ground-secondary);
+    }
+
+    .button--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .button--surface {
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      box-shadow: var(--button-ground-secondary);
+    }
+
+    .button--surface:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .button--active-choice {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 2px solid var(--primary);
+      box-shadow: none;
+      font-weight: 700;
+    }
+
+    .button--compact {
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      min-height: 44px;
+    }
+
+    /* Yellow Focus (Handbook Treatment 4) */
+    .button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    summary:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 260px;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    .field-input {
+      font-family: var(--font-body);
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.625rem var(--space-md);
+      min-height: 44px;
+      width: 100%;
+    }
+
+    .search-bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+
+    /* Theme 1: Scenario Cards */
+    .scenario-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .scenario-item {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 5px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .scenario-item--answered {
+      border-left-color: var(--positive);
+    }
+
+    .scenario-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+
+    .feedback-text {
+      font-size: 0.96875rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--tertiary);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-xs);
+    }
+
+    .feedback-text--positive {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .feedback-text--error {
+      border-left-color: var(--error);
+      background: var(--background);
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    /* Theme 2: Search Lab & Specificity Meter */
+    .meter-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .meter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      position: relative;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      width: 20%;
+    }
+
+    .meter-fill--broad {
+      background: var(--data-2);
+    }
+
+    .meter-fill--medium {
+      background: var(--data-1);
+    }
+
+    .meter-fill--exact {
+      background: var(--positive);
+    }
+
+    .sim-results {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .sim-result-row {
+      background: var(--background);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .sim-result-url {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sim-result-title {
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--tertiary);
+    }
+
+    /* Theme 3: Search Results Inspector */
+    .serp-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .serp-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .serp-card--inspected {
+      border-left: 5px solid var(--positive);
+    }
+
+    .serp-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .serp-position {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .faq-box {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .faq-item {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+
+    .faq-toggle {
+      width: 100%;
+      background: none;
+      border: 0;
+      padding: var(--space-sm) 0;
+      min-height: 44px;
+      text-align: left;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .faq-toggle:focus-visible {
+      outline: var(--focus-ring);
+      box-shadow: var(--focus-bar);
+    }
+
+    .faq-answer {
+      padding: var(--space-xs) 0 var(--space-sm) 0;
+      font-size: 0.96875rem;
+      color: var(--on-surface);
+    }
+
+    /* Comparison Table (Ruled, no vertical lines) */
+    .handbook-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96875rem;
+    }
+
+    .handbook-table th {
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 2px solid var(--on-surface);
+      vertical-align: bottom;
+    }
+
+    .handbook-table td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    .handbook-table .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      padding-right: 0;
+    }
+
+    /* Side column (Summary & Progress) */
+    .side-col {
+      position: sticky;
+      top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      border-top: 4px solid var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+
+    .key-figure-value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .nav-list li {
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .nav-jump-btn {
+      width: 100%;
+      background: none;
+      border: 0;
+      padding: var(--space-sm) 0;
+      min-height: 44px;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-jump-btn:hover {
+      text-decoration-thickness: 3px;
+    }
+
+    .nav-jump-btn:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    .nav-status-mark {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-status-mark--done {
+      color: var(--positive);
+    }
+
+    /* Quiz section */
+    .quiz-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+
+    .quiz-option-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Utility hidden */
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Mobile adaptation */
+    @media (max-width: 820px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+        padding: var(--space-md);
+      }
+
+      .side-col {
+        position: static;
+        order: -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+      }
+      .lab-panel {
+        padding: var(--space-md);
+      }
+      .section-heading-row {
+        gap: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <main class="main-col">
+      <!-- Header -->
+      <header>
+        <div class="index-header">
+          <span>Oppimateriaali · TUVA</span>
+          <span>Tiedonhaku Googlella</span>
+        </div>
+        <h1>Tiedonhaku Googlella: näin löydät etsimäsi tiedon</h1>
+        <p class="lede">
+          Tiedonhaku on taito, jota tarvitset joka viikko sekä opiskelussa että arjessa.
+          Kun opit valitsemaan oikeat hakusanat ja katsomaan ensimmäistä hakutulosta pidemmälle,
+          löydät luotettavat vastaukset nopeasti ilman turhaa etsimistä.
+        </p>
+        <div class="inset">
+          <span class="status-tag">Näin aloitat Chromebookilla</span>
+          <p>
+            Avaa <strong>Chrome-selain</strong> näytön alareunan palkista.
+            Näytölle aukeaa Googlen hakukenttä, johon voit kirjoittaa yhden tai useamman hakusanan.
+          </p>
+        </div>
+      </header>
+
+      <!-- TEEMA 1 -->
+      <section id="teema-1" class="section-block" aria-labelledby="heading-teema-1">
+        <div class="section-heading-row">
+          <span class="step-badge" aria-hidden="true">1</span>
+          <h2 id="heading-teema-1">Tiedonhaku auttaa oppimaan ja ratkaisemaan arjen ongelmia</h2>
+        </div>
+
+        <p>
+          <strong>Tiedonhaku</strong> tarkoittaa sitä, että etsit tietoa eri lähteistä:
+          kirjoista, internetistä tai kysymällä asiantuntijoilta. Se on tärkeä taito, koska se
+          auttaa sinua oppimaan uusia asioita ja ratkaisemaan eteen tulevia pulmia.
+        </p>
+
+        <p>
+          Opiskelussa tarvitset tiedonhakua esimerkiksi <strong>ympäristötiedossa</strong>,
+          <strong>historiassa</strong> tai kun teet esitelmää. Arjessa tiedonhaku puolestaan auttaa
+          heti, kun haluat selvittää vaikkapa <strong>miten joku laite toimii</strong> tai
+          <strong>mitä ainesosia tarvitset leivontaan</strong>.
+        </p>
+
+        <table class="handbook-table" aria-label="Tiedonhaun käyttökohteet">
+          <thead>
+            <tr>
+              <th scope="col">Tilanne</th>
+              <th scope="col">Mihin tietoa tarvitaan</th>
+              <th scope="col">Esimerkki lähteestä</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Opiskelu</strong></td>
+              <td>Kysymysten selvittäminen oppiaineissa ja esitelmissä</td>
+              <td>Googlen haku, tietokirja, opettaja</td>
+            </tr>
+            <tr>
+              <td><strong>Arki</strong></td>
+              <td>Laitteen käyttö tai leivontaohjeen ainesosien tarkistus</td>
+              <td>Googlen haku, käyttöohje, reseptisivu</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <h3>Harjoitus 1: Miten etsit tietoa näissä tilanteissa?</h3>
+            <span id="t1-counter" class="status-tag">Ratkaistu 0 / 4</span>
+          </div>
+          <p class="muted-hint">
+            Valitse jokaiseen TUVA-opiskelijan tilanteeseen sopiva tapa aloittaa tiedonhaku.
+          </p>
+          <div id="scenario-list" class="scenario-list"></div>
+        </div>
+      </section>
+
+      <!-- TEEMA 2 -->
+      <section id="teema-2" class="section-block" aria-labelledby="heading-teema-2">
+        <div class="section-heading-row">
+          <span class="step-badge" aria-hidden="true">2</span>
+          <h2 id="heading-teema-2">Useamman hakusanan yhdistelmä tuo tarkemmat tulokset</h2>
+        </div>
+
+        <p>
+          Googlen hakukenttään voi kirjoittaa yhden tai useamman sanan. Jos kirjoitat vain yhden
+          yleisen sanan — esimerkiksi pelkän sanan <strong>koira</strong> — Google näyttää tietoa
+          kaikista koiraroduista ja tuhansista aiheeseen liittyvistä sivuista.
+        </p>
+
+        <p>
+          Kun haluat tietää tarkemmin juuri tietystä asiasta, lisää hakukenttään useampi sana.
+          Esimerkiksi kolmen sanan yhdistelmä <strong>koiran turkin hoito</strong> rajaa tulokset
+          suoraan hoito-ohjeisiin. Jos haluat vielä tarkempaa tietoa, lisää mukaan tarkentava sana,
+          kuten <strong>pitkäkarvaisen koiran turkin hoito</strong>.
+        </p>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <h3>Harjoitus 2: Hakusanapaja — testaa hakusanan tarkentamista</h3>
+            <span id="t2-status" class="status-tag">Kokeile hakuja</span>
+          </div>
+          <p class="muted-hint">
+            Valitse ensin aihe ja vertaile, miten tulokset muuttuvat, kun siirryt yhdestä sanasta tarkkaan hakulauseeseen. Voit myös kirjoittaa oman hakusanan kenttään.
+          </p>
+
+          <div>
+            <span class="field-label">Valitse harjoitusaihe:</span>
+            <div class="button-row" style="margin-top: var(--space-xs);">
+              <button type="button" id="topic-btn-dog" class="button button--surface button--compact" onclick="selectSearchTopic('dog')">Koiran hoito</button>
+              <button type="button" id="topic-btn-baking" class="button button--surface button--compact" onclick="selectSearchTopic('baking')">Leivonta arjessa</button>
+              <button type="button" id="topic-btn-device" class="button button--surface button--compact" onclick="selectSearchTopic('device')">Laitteen toiminta</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label">Pikakokeilu — napsauta hakutasoa:</span>
+            <div id="preset-buttons" class="button-row" style="margin-top: var(--space-xs);"></div>
+          </div>
+
+          <div class="search-bar-row">
+            <div class="field-group">
+              <label for="search-input" class="field-label">Googlen hakukenttä (voit muokata tekstiä)</label>
+              <input type="text" id="search-input" class="field-input" value="koira" onkeydown="handleSearchKeydown(event)">
+            </div>
+            <button type="button" class="button" onclick="runSimulatedSearch()">Hae tulokset</button>
+          </div>
+          <p id="search-error" class="feedback-text--error is-hidden" role="alert"></p>
+
+          <div class="meter-box">
+            <div class="meter-header">
+              <span class="field-label">Haun tarkkuus: <span id="meter-label">Liian laaja</span></span>
+              <span id="meter-count" class="muted-hint">1 hakusana</span>
+            </div>
+            <div class="meter-track" aria-hidden="true">
+              <div id="meter-fill" class="meter-fill meter-fill--broad"></div>
+            </div>
+            <p id="meter-advice" class="muted-hint" style="margin-top: var(--space-xs);"></p>
+          </div>
+
+          <div id="sim-results" class="sim-results" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- TEEMA 3 -->
+      <section id="teema-3" class="section-block" aria-labelledby="heading-teema-3">
+        <div class="section-heading-row">
+          <span class="step-badge" aria-hidden="true">3</span>
+          <h2 id="heading-teema-3">Älä tyydy ensimmäisiin tuloksiin — selaa rohkeasti alaspäin</h2>
+        </div>
+
+        <p>
+          Vaikka Google antaa heti sivun yläreunaan paljon tietoa, ensimmäinen tulos ei aina ole
+          sinulle paras. Ennen kuin klikkaat, katso tarkasti, <strong>mistä nettisivussa on kyse</strong>:
+          onko se kaupallinen sivu, joka yrittää myydä jotakin, vai luotettava tietolähde?
+        </p>
+
+        <ul class="plain-list">
+          <li><strong>Kaupalliset sivut:</strong> voivat myydä esimerkiksi koiria tai tuotteita, eivätkä välttämättä tarjoa puolueetonta tietoa opiskeluun.</li>
+          <li><strong>Järjestöt ja asiantuntijasivut:</strong> esimerkiksi <em>Kennelliitto</em> tai <em>eläintieto.fi</em> tarjoavat usein luotettavaa ja selkeää tietoa.</li>
+          <li><strong>Yleislähteet:</strong> esimerkiksi <em>Wikipedia</em> on hyvä paikka silloin, kun etsit yleistä perustietoa aiheesta.</li>
+          <li><strong>Usein kysytyt kysymykset:</strong> hakutulosten joukossa olevia kysymyksiä voi klikata auki suoraan, jos niistä löytyy etsimäsi vastaus.</li>
+        </ul>
+
+        <div class="inset">
+          <span class="status-tag">Tärkeä muistisääntö</span>
+          <p>
+            Selaa hakutuloksia rohkeasti kunnolla alaspäin. Alempana olevista nettisivuista löydät
+            usein juuri sen täsmällisen tiedon, jota tarvitset vaikka esitelmään tai arjen pulmaan.
+          </p>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <h3>Harjoitus 3: Tutki hakutuloslista ylhäältä alas</h3>
+            <span id="t3-counter" class="status-tag">Tutkittu 0 / 5</span>
+          </div>
+          <p class="muted-hint">
+            Alla on tyypillinen Googlen hakutuloslista, kun etsit tietoa koirista ja koiran turkin hoidosta.
+            Arvioi jokainen tulos ja avaa myös "Usein kysytyt kysymykset" -laatikko.
+          </p>
+          <div id="serp-list" class="serp-list"></div>
+        </div>
+      </section>
+
+      <!-- KERTAUS & MUISTILISTA -->
+      <section id="kertaus" class="section-block" aria-labelledby="heading-kertaus">
+        <div class="section-heading-row">
+          <span class="step-badge" aria-hidden="true">4</span>
+          <h2 id="heading-kertaus">Kertaa tärkeimmät opit ja lataa muistilista</h2>
+        </div>
+
+        <p>
+          Vastaa kolmeen lyhyeen kysymykseen ja varmista, että hallitset Googlen tiedonhaun perusteet.
+        </p>
+
+        <div id="quiz-container" class="scenario-list"></div>
+
+        <div id="quiz-summary" class="inset inset--positive is-hidden" aria-live="polite">
+          <span class="status-tag status-tag--done">Kertaus valmis</span>
+          <p id="quiz-summary-text"></p>
+        </div>
+
+        <div class="lab-panel">
+          <h3>Oma muistilista TUVA-opiskeluun</h3>
+          <ul class="plain-list">
+            <li>Avaa Chrome-selain Chromebookin alapalkista ja mieti ennen hakua, mitä tietoa tarkalleen tarvitset.</li>
+            <li>Yhdistä 2–4 tarkkaa hakusanaa yhden yleisen sanan sijaan (esim. <em>koiran turkin hoito</em>).</li>
+            <li>Tarkista sivun tyyppi: erota kaupallinen myyntisivu luotettavasta tietolähteestä.</li>
+            <li>Klikkaa auki Usein kysytyt kysymykset ja selaa tuloksia rohkeasti ensimmäisiä vastauksia pidemmälle.</li>
+          </ul>
+          <div class="button-row">
+            <button type="button" class="button" onclick="downloadChecklist()">Lataa muistilista (.txt)</button>
+            <button type="button" id="reset-btn" class="button button--secondary" onclick="handleResetClick(this)">Nollaa harjoitukset</button>
+          </div>
+          <p id="action-message" class="muted-hint is-hidden" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <footer class="source-footer">
+        <p class="muted-hint">
+          <strong>Lähde:</strong> Esko Mäki — <em>Tiedonhaku Googlella Chromebookilla</em> (YouTube-opetusvideo).
+          Oppimateriaali on laadittu TUVA-opiskelijoille Google-tiedonhaun harjoitteluun.
+        </p>
+      </footer>
+    </main>
+
+    <!-- Side summary column -->
+    <aside class="side-col" aria-label="Etappi ja edistyminen">
+      <div>
+        <span class="muted-hint" style="display: block; margin-bottom: var(--space-xs);">Harjoituksia tehty</span>
+        <div id="overall-progress" class="key-figure-value">0 / 3</div>
+        <p id="overall-caption" class="muted-hint" style="margin-top: var(--space-xs);">
+          Tee jokaisen teeman harjoitus edetessäsi alaspäin.
+        </p>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom: var(--space-sm);">Sivun osiot</h3>
+        <ul class="nav-list">
+          <li>
+            <button type="button" class="nav-jump-btn" onclick="scrollToSection('teema-1')">
+              <span>1. Tiedonhaun merkitys</span>
+              <span id="nav-status-1" class="nav-status-mark">Kesken</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-jump-btn" onclick="scrollToSection('teema-2')">
+              <span>2. Hakusanojen tarkennus</span>
+              <span id="nav-status-2" class="nav-status-mark">Kesken</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-jump-btn" onclick="scrollToSection('teema-3')">
+              <span>3. Tulosten selailu</span>
+              <span id="nav-status-3" class="nav-status-mark">Kesken</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-jump-btn" onclick="scrollToSection('kertaus')">
+              <span>4. Kertaus ja muistilista</span>
+              <span id="nav-status-4" class="nav-status-mark">0 / 3</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="inset inset--white">
+        <span class="field-label" style="font-size: 0.9375rem;">Pääajatus</span>
+        <p style="font-size: 0.9375rem;">
+          Tarkat hakusanat + tulosten lukeminen alemmaskin = parempi ja luotettavampi vastaus.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const SCENARIOS = [
+      {
+        id: `sc-history`,
+        context: `Opiskelu · Historia`,
+        prompt: `Teet esitelmää historiasta ja haluat yleiskuvan sekä luotettavia faktoja aiheesta.`,
+        choices: [
+          {
+            id: `google`,
+            label: `Hae Googlella ja tarkista lähteet`,
+            feedback: `Hyvä valinta! Googlella löydät nopeasti eri lähteitä, kuten Wikipedian yleiskuvan ja museoiden tai oppikirjojen sivut. Selaa tuloksia pidemmälle löytääksesi parhaat tiedot esitelmään.`
+          },
+          {
+            id: `book`,
+            label: `Etsi tietoa historian kirjasta`,
+            feedback: `Toimii hyvin! Kirjat ovat luotettavia lähteitä. Voit myös yhdistää kirjan tiedot Googlen hakuun, jos tarvitset nopeasti lisäkysymyksiin vastauksia.`
+          },
+          {
+            id: `expert`,
+            label: `Kysy historian opettajalta vinkkiä`,
+            feedback: `Mainio aloitus! Opettaja on asiantuntija, joka osaa kertoa sopivan hakusanan tai luotettavan lähteen esitelmää varten.`
+          }
+        ]
+      },
+      {
+        id: `sc-baking`,
+        context: `Arki · Leivonta`,
+        prompt: `Aiottu kakku tai pulla pitäisi leipoa tänään, mutta et muista mitä ainesosia tarvitset.`,
+        choices: [
+          {
+            id: `google`,
+            label: `Kirjoita leivoksen nimi Googleen`,
+            feedback: `Juuri näin! Kun haet tarkasti esimerkiksi "helppo pullataikina ainesosat", saat reseptin ja tarvittavat ainesosat heti esiin.`
+          },
+          {
+            id: `book`,
+            label: `Katso keittokirjasta`,
+            feedback: `Hyvä keino! Jos keittokirjaa ei ole lähellä, Google-haku Chromebookilla tai puhelimella näyttää ainesosat sekunneissa.`
+          },
+          {
+            id: `expert`,
+            label: `Kysy leipomisessa taitavalta tutulta`,
+            feedback: `Asiantuntevalta kaverilta tai perheenjäseneltä kysyminen on hyvä tiedonhakua sekin. Lisäksi Google auttaa tarkistamaan tarkat määrät.`
+          }
+        ]
+      },
+      {
+        id: `sc-env`,
+        context: `Opiskelu · Ympäristötieto`,
+        prompt: `Ympäristötiedon tehtävässä kysytään, miten suomalainen eläin selviää talvesta.`,
+        choices: [
+          {
+            id: `google`,
+            label: `Hae Googlella eläimen nimellä ja sanalla talvehtiminen`,
+            feedback: `Tarkka haku toimii! Kahden tai kolmen sanan yhdistelmä vie suoraan ympäristötiedon tehtävään sopiville tietosivuille.`
+          },
+          {
+            id: `book`,
+            label: `Tarkista ympäristötiedon oppikirjasta`,
+            feedback: `Oppikirja on selkeä lähde. Jos haluat lisätietoa esimerkeistä, voit täydentää hakua Googlella.`
+          },
+          {
+            id: `expert`,
+            label: `Kysy opettajalta`,
+            feedback: `Opettaja auttaa mielellään, ja voit samalla harjoitella etsimään lisätietoa itse Google-haulla.`
+          }
+        ]
+      },
+      {
+        id: `sc-device`,
+        context: `Arki · Laitteen toiminta`,
+        prompt: `Haluat selvittää arjessa, miten joku kodin laite tai oma Chromebook toimii.`,
+        choices: [
+          {
+            id: `google`,
+            label: `Kirjoita laitteen nimi ja ongelma Googleen`,
+            feedback: `Kätevää! Kun kirjoitat laitteen merkin ja tarkan kysymyksen Googleen, löydät usein valmistajan ohjeet ja Usein kysytyt kysymykset -vastaukset.`
+          },
+          {
+            id: `book`,
+            label: `Etsi laitteen paperinen käyttöohje`,
+            feedback: `Käyttöohje on hyvä lähde. Jos paperinen ohje on kadonnut, saman ohjeen löytää lähes aina Googlella.`
+          },
+          {
+            id: `expert`,
+            label: `Kysy digituesta tai opettajalta`,
+            feedback: `Hyvä vaihtoehto, jos ohje ei auta. Usein nopeimman avun saa kuitenkin etsimällä ensin ohjeen Googlella.`
+          }
+        ]
+      }
+    ];
+
+    const SEARCH_TOPICS = {
+      dog: {
+        presets: [
+          { label: `Taso 1: koira`, query: `koira` },
+          { label: `Taso 2: koiran turkin hoito`, query: `koiran turkin hoito` },
+          { label: `Taso 3: pitkäkarvaisen koiran turkin hoito`, query: `pitkäkarvaisen koiran turkin hoito` }
+        ],
+        resultsByLevel: {
+          broad: [
+            {
+              url: `koirarotukirjasto.esimerkki.fi`,
+              title: `Kaikki koirarodut A–Ö — Rodut ja kuvaukset`,
+              snippet: `Selaa yli 300 koirarotua. Tietoa koirien koosta, historiasta ja yleisistä ominaisuuksista.`
+            },
+            {
+              url: `lemmikkimyynti.esimerkki.fi`,
+              title: `Koiranpennut ja koiratarvikkeet netistä`,
+              snippet: `Kaupallinen myyntisivu: pentuilmoitukset, ruoat ja hihnat. Paljon mainoksia.`
+            },
+            {
+              url: `wikipedia.esimerkki.org`,
+              title: `Koira – Wikipedia`,
+              snippet: `Koira eli kesykoira on suden kesytetty alalaji. Yleistietoa koirista yleensä.`
+            }
+          ],
+          medium: [
+            {
+              url: `elaintieto.esimerkki.fi`,
+              title: `Koiran turkin hoito — Perusohjeet ja välineet`,
+              snippet: `Opas koiran turkin harjaukseen, pesuun ja kynsien leikkuuseen kotioloissa.`
+            },
+            {
+              url: `kennelliitto.esimerkki.fi`,
+              title: `Kennelliitto: Näin hoidat koirasi turkkia oikein`,
+              snippet: `Asiantuntijan vinkit turkin hoitoon eri vuodenajoissa ja karvanlähdön aikana.`
+            },
+            {
+              url: `lemmikkikauppa.esimerkki.fi`,
+              title: `Osta koirashampoo ja harjat — Verkkokauppa`,
+              snippet: `Kaupallinen tulos: tarvikkeita turkin hoitoon, vähemmän varsinaista hoito-ohjetta.`
+            }
+          ],
+          exact: [
+            {
+              url: `elaintieto.esimerkki.fi/pitkakarvainen-turkki`,
+              title: `Pitkäkarvaisen koiran turkin hoito ja takkujen ehkäisy`,
+              snippet: `Vaiheittaiset ohjeet pitkän turkin päivittäiseen selvittämiseen, karstan käyttöön ja pesuväleihin.`
+            },
+            {
+              url: `kennelliitto.esimerkki.fi/oppaat/pitkakarva`,
+              title: `Pitkäkarvaisten rotujen turkinhoito-opas`,
+              snippet: `Tarkat neuvot juuri pitkäkarvaisille koirille: mitkä alueet takkuuntuvat helpoimmin.`
+            },
+            {
+              url: `trimmausvinkit.esimerkki.fi`,
+              title: `Usein kysyttyä: Kuinka usein pitkäkarvainen koira harjataan?`,
+              snippet: `Suora vastaus juuri etsimääsi kysymykseen ilman yleisiä rotulistauksia.`
+            }
+          ]
+        }
+      },
+      baking: {
+        presets: [
+          { label: `Taso 1: kakku`, query: `kakku` },
+          { label: `Taso 2: suklaakakku ohje`, query: `suklaakakku ohje` },
+          { label: `Taso 3: helppo suklaakakku ilman munaa`, query: `helppo suklaakakku ilman munaa` }
+        ],
+        resultsByLevel: {
+          broad: [
+            {
+              url: `leipomo.esimerkki.fi`,
+              title: `Tilaa kakut juhliin — Leipomo`,
+              snippet: `Kaupallinen sivu: valmiit täytekakut ja konditoriatuotteet tilauksesta.`
+            },
+            {
+              url: `reseptipankki.esimerkki.fi`,
+              title: `500 erilaista kakkureseptiä`,
+              snippet: `Juustokakkuja, voileipäkakkuja ja täytekakkuja — liian laaja, jos etsit tiettyä ohjetta.`
+            },
+            {
+              url: `wikipedia.esimerkki.org`,
+              title: `Kakku – Wikipedia`,
+              snippet: `Tietoa kakun historiasta leivonnaisena.`
+            }
+          ],
+          medium: [
+            {
+              url: `kotileipuri.esimerkki.fi`,
+              title: `Perinteinen suklaakakku — Resepti ja ainesosat`,
+              snippet: `Ainesosat: kananmuna, sokeri, voi, vehnäjauho ja kaakaojauhe.`
+            },
+            {
+              url: `leivontaopas.esimerkki.fi`,
+              title: `Mehevä suklaakakku uunissa`,
+              snippet: `Paistoaika, uunin lämpötila ja kuorruteohjeet.`
+            },
+            {
+              url: `kauppa.esimerkki.fi`,
+              title: `Osta leivontasuklaa ja kakkuvuoat`,
+              snippet: `Kaupallinen verkkokauppa leivontatarvikkeille.`
+            }
+          ],
+          exact: [
+            {
+              url: `allergialeivonta.esimerkki.fi`,
+              title: `Helppo suklaakakku ilman kananmunaa — Ainesosat ja ohje`,
+              snippet: `Täsmäohje: kananmunan sijaan käytetään jogurttia tai kasvimaitoa. Valmistuu 40 minuutissa.`
+            },
+            {
+              url: `kotileipuri.esimerkki.fi/munaton-suklaakakku`,
+              title: `Nopea munaton suklaakakku arkeen`,
+              snippet: `Selkeä ainesosalista aloittelijalle ja vinkit uunin lämpötilaan.`
+            },
+            {
+              url: `martat.esimerkki.fi`,
+              title: `Usein kysyttyä: Miten korvaan kananmunan kakussa?`,
+              snippet: `Käytännön taulukko ja ohje ilman ylimääräistä hakemista.`
+            }
+          ]
+        }
+      },
+      device: {
+        presets: [
+          { label: `Taso 1: chromebook`, query: `chromebook` },
+          { label: `Taso 2: chromebook äänet`, query: `chromebook äänet` },
+          { label: `Taso 3: chromebook äänet eivät kuulu`, query: `chromebook äänet eivät kuulu` }
+        ],
+        resultsByLevel: {
+          broad: [
+            {
+              url: `tietokonekauppa.esimerkki.fi`,
+              title: `Osta uusi Chromebook — Tarjoukset`,
+              snippet: `Kaupallinen verkkokauppa: vertaile uusia läppäreitä ja hintoja.`
+            },
+            {
+              url: `uutiset.esimerkki.fi`,
+              title: `Mikä on Chromebook ja kenelle se sopii?`,
+              snippet: `Yleisesittely laitteen ominaisuuksista ja hinnoista.`
+            },
+            {
+              url: `wikipedia.esimerkki.org`,
+              title: `Chromebook – Wikipedia`,
+              snippet: `Yleistietoa ChromeOS-käyttöjärjestelmästä ja historiasta.`
+            }
+          ],
+          medium: [
+            {
+              url: `laiteohje.esimerkki.fi`,
+              title: `Chromebookin äänenvoimakkuuden säätö`,
+              snippet: `Ohje äänenvoimakkuuden nostamiseen näppäimistöstä ja alapalkista.`
+            },
+            {
+              url: `kuulokekauppa.esimerkki.fi`,
+              title: `Langattomat kuulokkeet Chromebookiin`,
+              snippet: `Kaupallinen tulos: tarvikkeita ja kaiuttimia.`
+            },
+            {
+              url: `koulutuki.esimerkki.fi`,
+              title: `Ääniasetukset Chromebook-laitteessa`,
+              snippet: `Yleistietoa mikrofonista ja kaiuttimista.`
+            }
+          ],
+          exact: [
+            {
+              url: `tuki.chromebook.esimerkki.fi`,
+              title: `Ratkaisu: Chromebookin äänet eivät kuulu`,
+              snippet: `Tarkista 3 asiaa: 1) onko mykistys päällä, 2) onko Bluetooth-kuuloke yhdistettynä, 3) valitse oikea kaiutin asetuksista.`
+            },
+            {
+              url: `opiskelijatuki.esimerkki.fi`,
+              title: `Ääni puuttuu videosta Chromebookilla — Näin korjaat`,
+              snippet: `Vaiheittainen kuvallinen ohje Chrome-selaimen välilehden äänen tarkistamiseen.`
+            },
+            {
+              url: `digitaito.esimerkki.fi`,
+              title: `Usein kysyttyä: Miksi selaimen ääni ei kuulu?`,
+              snippet: `Nopea tarkistuslista opiskelijoille.`
+            }
+          ]
+        }
+      }
+    };
+
+    const SERP_ITEMS = [
+      {
+        id: `serp-1`,
+        pos: `Tulos 1 (Yläreuna)`,
+        domain: `koiranpennut-myynti.esimerkki.fi`,
+        title: `Ihanat koiranpennut myytävänä — Tilaa tarvikkeet heti`,
+        snippet: `Tutustu myytäviin pentuihin ja osta ruoat samalla. Nopea toimitus kotiovelle.`,
+        correctType: `commercial`,
+        feedbackGood: `Totta! Kyseessä on kaupallinen sivu, jossa myydään koiria tai tuotteita. Se ei ole paras tietolähde opiskeluun tai hoito-ohjeisiin.`,
+        feedbackAdjust: `Katso tarkemmin: tekstissä kehotetaan ostamaan pentuja ja ruokaa. Tämä on kaupallinen sivu — selaa rohkeasti pidemmälle löytääksesi tietoa!`
+      },
+      {
+        id: `serp-2`,
+        pos: `Tulos 2`,
+        domain: `kennelliitto.esimerkki.fi`,
+        title: `Kennelliitto — Koiran hankinta, rodut ja hoito-ohjeet`,
+        snippet: `Luotettavaa tietoa koiran hankkimisesta, terveydestä ja arjesta koiran kanssa.`,
+        correctType: `reliable`,
+        feedbackGood: `Oikein tunnistettu! Järjestön sivu, kuten Kennelliitto, on luotettava lähde esimerkiksi silloin, kun harkitset koiran hankkimista tai haluat varmaa tietoa.`,
+        feedbackAdjust: `Tämä ei ole pelkkä myyntisivu! Kennelliitto on asiantuntijajärjestö, jolta löytyy hyödyllistä ja luotettavaa tietoa.`
+      },
+      {
+        id: `serp-faq`,
+        pos: `Tulosten välissä`,
+        isFaq: true,
+        questions: [
+          {
+            q: `Mitä tarkoittaa Usein kysytyt kysymykset -laatikko?`,
+            a: `Google näyttää hakutulosten joukossa kysymyksiä, joita muut ovat etsineet. Voit klikata kysymyksen auki ja katsoa, löytyykö siitä nopeasti tarvitsemasi tieto.`
+          },
+          {
+            q: `Pitääkö pitkäkarvaisen koiran turkkia hoitaa joka päivä?`,
+            a: `Usein kyllä tai lähes päivittäin, jotta turkkiin ei synny takkuja. Tarkempi ohje löytyy selaamalla alemmas koiran turkin hoidon sivuille.`
+          }
+        ]
+      },
+      {
+        id: `serp-3`,
+        pos: `Tulos 3`,
+        domain: `fi.wikipedia.esimerkki.org`,
+        title: `Koira – Wikipedia`,
+        snippet: `Yleiskuvaus koiran historiasta, aisteista, roduista ja kesyyntymisestä.`,
+        correctType: `reliable`,
+        feedbackGood: `Hyvä huomio! Wikipedia on hyödyllinen lähde silloin, kun etsit yleistä perustietoa aiheesta esimerkiksi esitelmän alkuun.`,
+        feedbackAdjust: `Wikipedia ei myy tuotteita — se on hyvä yleislähde perustiedon etsimiseen, kunhan muistat että syvällisempää tietoa löytyy myös muilta sivuilta.`
+      },
+      {
+        id: `serp-4`,
+        pos: `Tulos 4 (Alempana sivulla)`,
+        domain: `elaintieto.esimerkki.fi`,
+        title: `eläintieto.fi — Koiran turkin hoito ja ihon hyvinvointi`,
+        snippet: `Eläinlääkärien ja hoitajien kokoama tietopaketti koiran turkin harjauksesta ja pesusta.`,
+        correctType: `reliable`,
+        feedbackGood: `Hienoa, että selasit alemmas! eläintieto.fi-tyyppiset tietosivut sisältävät usein juuri sellaista täsmätietoa, jota tarvitset esitelmään tai käytännön hoitoon.`,
+        feedbackAdjust: `Huomaatko? Tämä sivu ei yritä myydä mitään, vaan kertoo asiantuntevasti turkin hoidosta. Juuri tämän takia alemmas selaaminen kannattaa!`
+      },
+      {
+        id: `serp-5`,
+        pos: `Tulos 5 (Vielä alempana)`,
+        domain: `koiranhoito-opas.esimerkki.fi`,
+        title: `Pitkäkarvaisen koiran turkin hoito — Käytännön vinkit`,
+        snippet: `Erikoisopas pitkäkarvaisille koirille: sopivat harjat, takkujen avaus ja karvanlähtö.`,
+        correctType: `reliable`,
+        feedbackGood: `Täysosuma! Kun et tyytynyt ensimmäisiin tuloksiin vaan selasit rohkeasti alaspäin, löysit tarkan ohjeen myös pitkäkarvaiselle koiralle.`,
+        feedbackAdjust: `Tämä tulos on alhaalla listassa, mutta se antaa juuri tarkan ohjeen pitkäkarvaisen koiran turkin hoitoon. Alempana on usein parhaat osumat!`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        question: `1. Miksi tiedonhaku on hyödyllinen taito sekä koulussa että arjessa?`,
+        options: [
+          {
+            id: `a`,
+            label: `Se auttaa oppimaan uusia asioita ja ratkaisemaan ongelmia, kuten oppiaineiden kysymyksiä tai laitteiden käyttöä.`,
+            correct: true,
+            feedback: `Oikein! Tiedonhaku auttaa sekä opiskelussa (esim. historia, ympäristötieto) että arjessa (esim. laitteen toiminta, leivonnan ainesosat).`
+          },
+          {
+            id: `b`,
+            label: `Sitä tarvitaan vain silloin, kun ostetaan uusi Chromebook.`,
+            correct: false,
+            feedback: `Ei aivan — tiedonhakua tarvitaan jatkuvasti koulutehtävissä, esitelmissä ja tavallisessa arjessa.`
+          },
+          {
+            id: `c`,
+            label: `Se tarkoittaa pelkästään ensimmäisen linkin avaamista ilman lukemista.`,
+            correct: false,
+            feedback: `Pelkkä ensimmäisen linkin avaaminen ei riitä. Hyvä tiedonhaku tarkoittaa sopivan lähteen etsimistä ja lukemista.`
+          }
+        ]
+      },
+      {
+        id: `q2`,
+        question: `2. Haluat tietoa juuri koiran turkin hoitamisesta. Mikä hakusana toimii parhaiten?`,
+        options: [
+          {
+            id: `a`,
+            label: `Pelkkä sana "koira"`,
+            correct: false,
+            feedback: `Pelkkä sana "koira" on liian laaja — silloin saat tuloksia kaikista koiraroduista.`
+          },
+          {
+            id: `b`,
+            label: `Tarkka usean sanan yhdistelmä, kuten "koiran turkin hoito"`,
+            correct: true,
+            feedback: `Juuri oikein! Kun yhdistät useamman tarkan hakusanan, Google näyttää tuloksia suoraan siitä asiasta, jota olet hakemassa.`
+          },
+          {
+            id: `c`,
+            label: `Pelkkä sana "hoito"`,
+            correct: false,
+            feedback: `Sana "hoito" yksinään voi tuoda tuloksia vaikka terveydenhoidosta tai kasvien hoidosta. Yhdistä sanat!`
+          }
+        ]
+      },
+      {
+        id: `q3`,
+        question: `3. Miksi Googlen hakutuloksia kannattaa selailla ensimmäistä tulosta pidemmälle?`,
+        options: [
+          {
+            id: `a`,
+            label: `Ylimmät tulokset voivat olla kaupallisia myyntisivuja, ja alempaa löytyy usein parempaa tietoa esimerkiksi esitelmään.`,
+            correct: true,
+            feedback: `Täysin oikein! Ensimmäisten tulosten joukossa voi olla mainoksia tai yleisiä sivuja. Rohkeasti alaspäin selaamalla löydät parhaat tietosivut.`
+          },
+          {
+            id: `b`,
+            label: `Googlen ensimmäinen tulos ei koskaan aukea Chromebookilla.`,
+            correct: false,
+            feedback: `Ensimmäinen tulos kyllä aukeaa, mutta se ei välttämättä ole luotettavin tai tarkin juuri sinun kysymykseesi.`
+          },
+          {
+            id: `c`,
+            label: `Koska alempana sivulla olevat tulokset ovat aina kuvia.`,
+            correct: false,
+            feedback: `Alempana on monipuolisesti erilaisia tietosivuja, järjestöjä ja oppaita — ei pelkkiä kuvia.`
+          }
+        ]
+      }
+    ];
+
+    let appState = {
+      scenarioAnswers: {},
+      activeTopic: `dog`,
+      currentQuery: `koira`,
+      triedLevels: { broad: true, medium: false, exact: false },
+      serpJudgments: {},
+      openFaqs: {},
+      quizAnswers: {}
+    };
+
+    function isTheme1Done() {
+      return Object.keys(appState.scenarioAnswers).length >= SCENARIOS.length;
+    }
+
+    function isTheme2Done() {
+      return Boolean(appState.triedLevels.medium && appState.triedLevels.exact);
+    }
+
+    function isTheme3Done() {
+      const targetIds = SERP_ITEMS.filter(function(item) { return !item.isFaq; }).map(function(item) { return item.id; });
+      return targetIds.every(function(id) { return Boolean(appState.serpJudgments[id]); });
+    }
+
+    function countCorrectQuiz() {
+      let correct = 0;
+      QUIZ_QUESTIONS.forEach(function(q) {
+        const chosenId = appState.quizAnswers[q.id];
+        const opt = q.options.find(function(o) { return o.id === chosenId; });
+        if (opt && opt.correct) correct += 1;
+      });
+      return correct;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    function renderScenarios() {
+      const container = document.getElementById(`scenario-list`);
+      const counterEl = document.getElementById(`t1-counter`);
+      if (!container) return;
+
+      container.innerHTML = ``;
+      let answeredCount = 0;
+
+      SCENARIOS.forEach(function(sc) {
+        const selectedId = appState.scenarioAnswers[sc.id];
+        if (selectedId) answeredCount += 1;
+
+        const card = document.createElement(`div`);
+        card.className = `scenario-item` + (selectedId ? ` scenario-item--answered` : ``);
+
+        const meta = document.createElement(`div`);
+        meta.className = `scenario-meta`;
+        meta.textContent = sc.context;
+
+        const prompt = document.createElement(`p`);
+        prompt.style.fontWeight = `700`;
+        prompt.textContent = sc.prompt;
+
+        const btnRow = document.createElement(`div`);
+        btnRow.className = `button-row`;
+
+        sc.choices.forEach(function(choice) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `button button--surface button--compact` + (selectedId === choice.id ? ` button--active-choice` : ``);
+          btn.textContent = choice.label;
+          btn.onclick = function() {
+            selectScenarioChoice(sc.id, choice.id);
+          };
+          btnRow.appendChild(btn);
+        });
+
+        card.appendChild(meta);
+        card.appendChild(prompt);
+        card.appendChild(btnRow);
+
+        if (selectedId) {
+          const chosenObj = sc.choices.find(function(c) { return c.id === selectedId; });
+          if (chosenObj) {
+            const fb = document.createElement(`div`);
+            fb.className = `feedback-text feedback-text--positive`;
+            fb.textContent = chosenObj.feedback;
+            card.appendChild(fb);
+          }
+        }
+
+        container.appendChild(card);
+      });
+
+      if (counterEl) {
+        counterEl.textContent = `Ratkaistu ${answeredCount} / ${SCENARIOS.length}`;
+        counterEl.className = `status-tag` + (answeredCount >= SCENARIOS.length ? ` status-tag--done` : ``);
+      }
+    }
+
+    function selectScenarioChoice(scenarioId, choiceId) {
+      appState.scenarioAnswers[scenarioId] = choiceId;
+      renderScenarios();
+      updateProgressUI();
+      persistState();
+    }
+
+    function evaluateQuerySpecificity(query, topicKey) {
+      const trimmed = query.trim();
+      const words = trimmed ? trimmed.split(/\s+/) : [];
+      const lower = trimmed.toLowerCase();
+
+      if (words.length <= 1) {
+        return {
+          level: `broad`,
+          label: `Liian laaja`,
+          percent: `22%`,
+          wordCountText: `${words.length} hakusana`,
+          advice: `Yhdellä sanalla Google tuo esiin valtavasti yleisiä sivuja ja mainoksia. Lisää tarkentavia sanoja!`
+        };
+      }
+
+      const hasExactCue =
+        words.length >= 4 ||
+        lower.indexOf(`pitkäkarv`) !== -1 ||
+        lower.indexOf(`ilman`) !== -1 ||
+        lower.indexOf(`eivät kuulu`) !== -1;
+
+      if (hasExactCue) {
+        return {
+          level: `exact`,
+          label: `Täsmäosuma`,
+          percent: `95%`,
+          wordCountText: `${words.length} hakusanaa`,
+          advice: `Hienoa! Monisanainen ja tarkka hakulauseke karsii turhat sivut pois ja näyttää suoraan etsimäsi ohjeen.`
+        };
+      }
+
+      return {
+        level: `medium`,
+        label: `Hyvä tarkennus`,
+        percent: `62%`,
+        wordCountText: `${words.length} hakusanaa`,
+        advice: `Paljon parempi! Aihe on nyt rajattu, mutta voit tarkentaa vielä lisäämällä yhden yksityiskohdan (esim. kenen tai millainen).`
+      };
+    }
+
+    function renderSearchLab() {
+      const topicKeys = [`dog`, `baking`, `device`];
+      topicKeys.forEach(function(k) {
+        const btn = document.getElementById(`topic-btn-${k}`);
+        if (btn) {
+          btn.className = `button button--surface button--compact` + (appState.activeTopic === k ? ` button--active-choice` : ``);
+        }
+      });
+
+      const topic = SEARCH_TOPICS[appState.activeTopic] || SEARCH_TOPICS.dog;
+      const presetWrap = document.getElementById(`preset-buttons`);
+      if (presetWrap) {
+        presetWrap.innerHTML = ``;
+        topic.presets.forEach(function(p) {
+          const b = document.createElement(`button`);
+          b.type = `button`;
+          const isCurrent = appState.currentQuery.trim().toLowerCase() === p.query.toLowerCase();
+          b.className = `button button--surface button--compact` + (isCurrent ? ` button--active-choice` : ``);
+          b.textContent = p.label;
+          b.onclick = function() {
+            const input = document.getElementById(`search-input`);
+            if (input) input.value = p.query;
+            appState.currentQuery = p.query;
+            runSimulatedSearch();
+          };
+          presetWrap.appendChild(b);
+        });
+      }
+
+      const inputEl = document.getElementById(`search-input`);
+      if (inputEl && inputEl.value !== appState.currentQuery) {
+        inputEl.value = appState.currentQuery;
+      }
+
+      const evalData = evaluateQuerySpecificity(appState.currentQuery, appState.activeTopic);
+      appState.triedLevels[evalData.level] = true;
+
+      const labelEl = document.getElementById(`meter-label`);
+      const countEl = document.getElementById(`meter-count`);
+      const fillEl = document.getElementById(`meter-fill`);
+      const adviceEl = document.getElementById(`meter-advice`);
+      const resultsEl = document.getElementById(`sim-results`);
+      const statusTag = document.getElementById(`t2-status`);
+
+      if (labelEl) labelEl.textContent = evalData.label;
+      if (countEl) countEl.textContent = evalData.wordCountText;
+      if (fillEl) {
+        fillEl.style.width = evalData.percent;
+        fillEl.className = `meter-fill meter-fill--${evalData.level}`;
+      }
+      if (adviceEl) adviceEl.textContent = evalData.advice;
+
+      if (resultsEl) {
+        resultsEl.innerHTML = ``;
+        const rows = topic.resultsByLevel[evalData.level] || topic.resultsByLevel.broad;
+        rows.forEach(function(item) {
+          const row = document.createElement(`div`);
+          row.className = `sim-result-row`;
+
+          const url = document.createElement(`div`);
+          url.className = `sim-result-url`;
+          url.textContent = item.url;
+
+          const title = document.createElement(`div`);
+          title.className = `sim-result-title`;
+          title.textContent = item.title;
+
+          const snip = document.createElement(`p`);
+          snip.style.fontSize = `0.95rem`;
+          snip.textContent = item.snippet;
+
+          row.appendChild(url);
+          row.appendChild(title);
+          row.appendChild(snip);
+          resultsEl.appendChild(row);
+        });
+      }
+
+      if (statusTag) {
+        if (isTheme2Done()) {
+          statusTag.textContent = `Tarkennus harjoiteltu`;
+          statusTag.className = `status-tag status-tag--done`;
+        } else {
+          statusTag.textContent = `Testaa tasot 2 ja 3`;
+          statusTag.className = `status-tag`;
+        }
+      }
+    }
+
+    function selectSearchTopic(topicKey) {
+      if (!SEARCH_TOPICS[topicKey]) return;
+      appState.activeTopic = topicKey;
+      appState.currentQuery = SEARCH_TOPICS[topicKey].presets[0].query;
+      const errEl = document.getElementById(`search-error`);
+      if (errEl) errEl.classList.add(`is-hidden`);
+      renderSearchLab();
+      updateProgressUI();
+      persistState();
+    }
+
+    function handleSearchKeydown(event) {
+      if (event && event.key === `Enter`) {
+        event.preventDefault();
+        runSimulatedSearch();
+      }
+    }
+
+    function runSimulatedSearch() {
+      const inputEl = document.getElementById(`search-input`);
+      const errEl = document.getElementById(`search-error`);
+      if (!inputEl) return;
+
+      const rawVal = inputEl.value.trim();
+      if (!rawVal) {
+        if (errEl) {
+          errEl.textContent = `Hakukenttä on tyhjä. Kirjoita vähintään yksi hakusana tai valitse pikakokeilu yltä.`;
+          errEl.classList.remove(`is-hidden`);
+        }
+        return;
+      }
+
+      if (errEl) errEl.classList.add(`is-hidden`);
+      appState.currentQuery = rawVal;
+      renderSearchLab();
+      updateProgressUI();
+      persistState();
+    }
+
+    function renderSerpInspector() {
+      const container = document.getElementById(`serp-list`);
+      const counterEl = document.getElementById(`t3-counter`);
+      if (!container) return;
+
+      container.innerHTML = ``;
+      let inspectedCount = 0;
+
+      SERP_ITEMS.forEach(function(item) {
+        if (item.isFaq) {
+          const faqBox = document.createElement(`div`);
+          faqBox.className = `faq-box`;
+
+          const faqHeader = document.createElement(`div`);
+          faqHeader.className = `serp-position`;
+          faqHeader.textContent = `Usein kysytyt kysymykset (klikkaa kysymys auki)`;
+          faqBox.appendChild(faqHeader);
+
+          item.questions.forEach(function(qObj, idx) {
+            const faqKey = `faq-${idx}`;
+            const isOpen = Boolean(appState.openFaqs[faqKey]);
+
+            const wrap = document.createElement(`div`);
+            wrap.className = `faq-item`;
+
+            const btn = document.createElement(`button`);
+            btn.type = `button`;
+            btn.className = `faq-toggle`;
+            btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+
+            const qSpan = document.createElement(`span`);
+            qSpan.textContent = qObj.q;
+
+            const iconSpan = document.createElement(`span`);
+            iconSpan.style.fontWeight = `800`;
+            iconSpan.textContent = isOpen ? `−` : `+`;
+
+            btn.appendChild(qSpan);
+            btn.appendChild(iconSpan);
+            btn.onclick = function() {
+              toggleFaq(faqKey);
+            };
+            wrap.appendChild(btn);
+
+            if (isOpen) {
+              const ans = document.createElement(`div`);
+              ans.className = `faq-answer`;
+              ans.textContent = qObj.a;
+              wrap.appendChild(ans);
+            }
+
+            faqBox.appendChild(wrap);
+          });
+
+          container.appendChild(faqBox);
+          return;
+        }
+
+        const chosen = appState.serpJudgments[item.id];
+        if (chosen) inspectedCount += 1;
+
+        const card = document.createElement(`div`);
+        card.className = `serp-card` + (chosen ? ` serp-card--inspected` : ``);
+
+        const topRow = document.createElement(`div`);
+        topRow.className = `serp-top-row`;
+
+        const pos = document.createElement(`span`);
+        pos.className = `serp-position`;
+        pos.textContent = item.pos;
+
+        const dom = document.createElement(`span`);
+        dom.className = `sim-result-url`;
+        dom.textContent = item.domain;
+
+        topRow.appendChild(pos);
+        topRow.appendChild(dom);
+
+        const title = document.createElement(`div`);
+        title.className = `sim-result-title`;
+        title.textContent = item.title;
+
+        const snip = document.createElement(`p`);
+        snip.style.fontSize = `0.95rem`;
+        snip.textContent = item.snippet;
+
+        const btnRow = document.createElement(`div`);
+        btnRow.className = `button-row`;
+
+        const btnRel = document.createElement(`button`);
+        btnRel.type = `button`;
+        btnRel.className = `button button--surface button--compact` + (chosen === `reliable` ? ` button--active-choice` : ``);
+        btnRel.textContent = `Hyvä tietolähde`;
+        btnRel.onclick = function() {
+          judgeSerpItem(item.id, `reliable`);
+        };
+
+        const btnCom = document.createElement(`button`);
+        btnCom.type = `button`;
+        btnCom.className = `button button--surface button--compact` + (chosen === `commercial` ? ` button--active-choice` : ``);
+        btnCom.textContent = `Kaupallinen / myyntisivu`;
+        btnCom.onclick = function() {
+          judgeSerpItem(item.id, `commercial`);
+        };
+
+        btnRow.appendChild(btnRel);
+        btnRow.appendChild(btnCom);
+
+        card.appendChild(topRow);
+        card.appendChild(title);
+        card.appendChild(snip);
+        card.appendChild(btnRow);
+
+        if (chosen) {
+          const isCorrect = chosen === item.correctType;
+          const fb = document.createElement(`div`);
+          fb.className = `feedback-text` + (isCorrect ? ` feedback-text--positive` : ``);
+          fb.textContent = isCorrect ? item.feedbackGood : item.feedbackAdjust;
+          card.appendChild(fb);
+        }
+
+        container.appendChild(card);
+      });
+
+      if (counterEl) {
+        counterEl.textContent = `Tutkittu ${inspectedCount} / 5`;
+        counterEl.className = `status-tag` + (inspectedCount >= 5 ? ` status-tag--done` : ``);
+      }
+    }
+
+    function toggleFaq(faqKey) {
+      appState.openFaqs[faqKey] = !appState.openFaqs[faqKey];
+      renderSerpInspector();
+      persistState();
+    }
+
+    function judgeSerpItem(itemId, judgment) {
+      appState.serpJudgments[itemId] = judgment;
+      renderSerpInspector();
+      updateProgressUI();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      const summaryBox = document.getElementById(`quiz-summary`);
+      const summaryText = document.getElementById(`quiz-summary-text`);
+      if (!container) return;
+
+      container.innerHTML = ``;
+      let answeredCount = 0;
+
+      QUIZ_QUESTIONS.forEach(function(q) {
+        const chosenId = appState.quizAnswers[q.id];
+        if (chosenId) answeredCount += 1;
+
+        const card = document.createElement(`div`);
+        card.className = `quiz-card`;
+
+        const qTitle = document.createElement(`h3`);
+        qTitle.textContent = q.question;
+        card.appendChild(qTitle);
+
+        const optCol = document.createElement(`div`);
+        optCol.className = `quiz-options`;
+
+        q.options.forEach(function(opt) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `button button--surface quiz-option-btn` + (chosenId === opt.id ? ` button--active-choice` : ``);
+          btn.textContent = opt.label;
+          btn.onclick = function() {
+            answerQuiz(q.id, opt.id);
+          };
+          optCol.appendChild(btn);
+        });
+
+        card.appendChild(optCol);
+
+        if (chosenId) {
+          const selectedOpt = q.options.find(function(o) { return o.id === chosenId; });
+          if (selectedOpt) {
+            const fb = document.createElement(`div`);
+            fb.className = selectedOpt.correct ? `feedback-text feedback-text--positive` : `feedback-text feedback-text--error`;
+            fb.textContent = selectedOpt.feedback;
+            card.appendChild(fb);
+          }
+        }
+
+        container.appendChild(card);
+      });
+
+      if (summaryBox && summaryText) {
+        if (answeredCount >= QUIZ_QUESTIONS.length) {
+          const score = countCorrectQuiz();
+          summaryBox.classList.remove(`is-hidden`);
+          summaryText.textContent = `Sait ${score} / ${QUIZ_QUESTIONS.length} oikein. ${score === QUIZ_QUESTIONS.length ? `Hallitset Googlen tiedonhaun keskeiset taidot!` : `Tarkista punaisella merkitty vastaus yltä ja kokeile uudelleen.`}`;
+        } else {
+          summaryBox.classList.add(`is-hidden`);
+        }
+      }
+    }
+
+    function answerQuiz(questionId, optionId) {
+      appState.quizAnswers[questionId] = optionId;
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+    }
+
+    function updateProgressUI() {
+      const done1 = isTheme1Done();
+      const done2 = isTheme2Done();
+      const done3 = isTheme3Done();
+      const doneCount = (done1 ? 1 : 0) + (done2 ? 1 : 0) + (done3 ? 1 : 0);
+
+      const progEl = document.getElementById(`overall-progress`);
+      const capEl = document.getElementById(`overall-caption`);
+      if (progEl) progEl.textContent = `${doneCount} / 3`;
+      if (capEl) {
+        capEl.textContent = doneCount === 3
+          ? `Kaikki kolme teemaa harjoiteltu! Voit tehdä vielä kertausvisan.`
+          : `Tee jokaisen teeman harjoitus edetessäsi alaspäin.`;
+      }
+
+      const n1 = document.getElementById(`nav-status-1`);
+      const n2 = document.getElementById(`nav-status-2`);
+      const n3 = document.getElementById(`nav-status-3`);
+      const n4 = document.getElementById(`nav-status-4`);
+
+      if (n1) {
+        n1.textContent = done1 ? `Tehty` : `Kesken`;
+        n1.className = `nav-status-mark` + (done1 ? ` nav-status-mark--done` : ``);
+      }
+      if (n2) {
+        n2.textContent = done2 ? `Tehty` : `Kesken`;
+        n2.className = `nav-status-mark` + (done2 ? ` nav-status-mark--done` : ``);
+      }
+      if (n3) {
+        n3.textContent = done3 ? `Tehty` : `Kesken`;
+        n3.className = `nav-status-mark` + (done3 ? ` nav-status-mark--done` : ``);
+      }
+      if (n4) {
+        const quizAnswered = Object.keys(appState.quizAnswers).length;
+        n4.textContent = `${quizAnswered} / ${QUIZ_QUESTIONS.length}`;
+        n4.className = `nav-status-mark` + (countCorrectQuiz() === QUIZ_QUESTIONS.length ? ` nav-status-mark--done` : ``);
+      }
+    }
+
+    function scrollToSection(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function downloadChecklist() {
+      const msgEl = document.getElementById(`action-message`);
+      const checklistText = [
+        `TIEDONHAKU GOOGLELLA — TUVA-OPISKELIJAN MUISTILISTA`,
+        `===================================================`,
+        ``,
+        `1. MIKSI TIEDONHAKU ON TÄRKEÄÄ`,
+        `- Tiedonhaku auttaa oppimaan uusia asioita ja ratkaisemaan ongelmia.`,
+        `- Opiskelussa: apu ympäristötietoon, historiaan ja esitelmiin.`,
+        `- Arjessa: selvität miten laite toimii tai mitä ainesosia tarvitset leivontaan.`,
+        `- Chromebookilla: avaa Chrome-selain alapalkista -> Googlen hakukenttä.`,
+        ``,
+        `2. NÄIN TARKENNAT HAKUSANOJA`,
+        `- Yksi sana (esim. "koira") tuo tuloksia kaikista koiraroduista.`,
+        `- Yhdistä 2-4 tarkkaa sanaa (esim. "koiran turkin hoito" tai`,
+        `  "pitkäkarvaisen koiran turkin hoito"), niin saat suoran vastauksen.`,
+        ``,
+        `3. SELAA ENSIMMÄISTÄ TULOSTA PIDEMMÄLLE`,
+        `- Katso tarkasti, mistä sivu kertoo: vältä pelkkiä kaupallisia myyntisivuja.`,
+        `- Hyödynnä järjestöjä (esim. Kennelliitto), Wikipediaa ja tietosivuja (esim. eläintieto.fi).`,
+        `- Klikkaa auki "Usein kysytyt kysymykset" -kohdat.`,
+        `- Selaa rohkeasti alaspäin — paras tieto esitelmään löytyy usein alempaa!`,
+        ``,
+        `Lähde: Esko Mäki — Tiedonhaku Googlella Chromebookilla (YouTube-opetusvideo)`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: checklistText,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `tiedonhaku-muistilista.txt`
+        });
+        if (msgEl) {
+          msgEl.textContent = `Muistilista ladattiin tiedostona tiedonhaku-muistilista.txt.`;
+          msgEl.classList.remove(`is-hidden`);
+        }
+      } else if (msgEl) {
+        msgEl.textContent = `Lataus on käytettävissä Notebook-ympäristössä. Voit myös lukea muistilistan suoraan tästä ruudulta.`;
+        msgEl.classList.remove(`is-hidden`);
+      }
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      const msgEl = document.getElementById(`action-message`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Vahvista: nollaa kaikki vastaukset`;
+        if (msgEl) {
+          msgEl.textContent = `Paina painiketta uudelleen, jos haluat tyhjentää kaikki merkinnät.`;
+          msgEl.classList.remove(`is-hidden`);
+        }
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `Nollaa harjoitukset`;
+      appState = {
+        scenarioAnswers: {},
+        activeTopic: `dog`,
+        currentQuery: `koira`,
+        triedLevels: { broad: true, medium: false, exact: false },
+        serpJudgments: {},
+        openFaqs: {},
+        quizAnswers: {}
+      };
+      renderAll();
+      persistState();
+      if (msgEl) {
+        msgEl.textContent = `Kaikki harjoitukset on nollattu.`;
+        msgEl.classList.remove(`is-hidden`);
+      }
+    }
+
+    function renderAll() {
+      renderScenarios();
+      renderSearchLab();
+      renderSerpInspector();
+      renderQuiz();
+      updateProgressUI();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              scenarioAnswers: saved.scenarioAnswers || {},
+              activeTopic: saved.activeTopic && SEARCH_TOPICS[saved.activeTopic] ? saved.activeTopic : `dog`,
+              currentQuery: typeof saved.currentQuery === `string` ? saved.currentQuery : `koira`,
+              triedLevels: saved.triedLevels || { broad: true, medium: false, exact: false },
+              serpJudgments: saved.serpJudgments || {},
+              openFaqs: saved.openFaqs || {},
+              quizAnswers: saved.quizAnswers || {}
+            };
+          }
+        }
+      } catch (err) {
+        // Fallback to default state
+      }
+
+      renderAll();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Ignore when outside host
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      initApp();
+    });
+  </script>
+</body>
+</html>
